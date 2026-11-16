@@ -380,7 +380,7 @@ BatteryMaxOffset:int = max(BatteryUnit)
 BatteryMaxDevices:int = 2
 
 BatteryDeviceMap: DeviceMapping = {
-    BatteryUnit.STATUS:                   ("Status",                             domo.TextStatusDevice,           ["status"]   ),
+    BatteryUnit.STATUS:                   ("Status",                             domo.TextStatusDevice,           ["st"]   ),
     BatteryUnit.STATUS_INTERNAL:          ("Internal Status",                    domo.TextStatusDevice,           ["sti"]      ),
 #    BatteryUnit.EVENT_LOG:                ("Event Log",                          domo.TextStatusDevice,           ["el"]       ),
 #    BatteryUnit.EVENT_LOG_INTERNAL:       ("Internal Event Log",                 domo.TextStatusDevice,           ["eli"]      ),
