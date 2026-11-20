@@ -105,26 +105,6 @@ class Device:
 
         return target_value
 
-    def dump(self)-> dict[str, Any]:
-        """Export all the information of the Device to json"""
-        result: dict[str, Any] = {}
-
-        result["type"] = self.__class__.__name__
-
-        if self.device_description.id >= 0:
-            result["description"] = self.device_description
-
-        self.read()
-        key_value: dict[str, Any] = {}
-        for key in self.register_map.keys():
-            key_value[key] = {
-                "description": self.register_map[key].description,
-                "value": self.get(key)
-            }
-        result["data"] = key_value
-
-        return result        
-
 
 class SolarEdge:
     """
@@ -159,10 +139,6 @@ class SolarEdge:
         """Check if socket exists."""
         return self._modbus_client.connected
 
-#    def connect(self) -> bool:
-#        """Connect to the inverter and return if successful"""
-#        return self._modbus_client.connect()
-
     def disconnect(self) -> None:
         """Close the connection with the inverter"""
         self._modbus_client.close()
@@ -179,7 +155,7 @@ class SolarEdge:
         end: int = address + count
         read_now: int
 
-        # read_holding_registers only allows 125 registers in one go
+        # read_holding_registers only allows a certain amount of registers in one go
         # we need to loop if we have more to read than that
 
         while start < end:
