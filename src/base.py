@@ -143,6 +143,7 @@ class SolarEdgeModbusPlugin:
 
                     for device_key in details.domoticz_devices:
                         device: DomoDevice = details.domoticz_devices[device_key]
+                        DomoLog(level=LogLevels.DEBUG, message=f"[{device.name}]")
                         if device.updateDomoticzValue(domoticz_devices=self._domoticz_devices, now=now):
                             update_count += 1
 
