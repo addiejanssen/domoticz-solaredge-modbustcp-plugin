@@ -59,7 +59,7 @@ class DeviceStaticConfiguration:
     switch_type_id: DeviceSwitchType
     options: dict[str, str]
     format: str
-    calculator: Calculator | None
+    calculator: type[Calculator] | None
 
 
 class Device:
@@ -83,20 +83,18 @@ class Device:
         if len(registers) == 2:
             self._solaredge_secondary_register = registers[1]
 
+        self._calculator: Calculator | None = None
         if self.configuration.calculator:
             self._calculator = self.configuration.calculator()
-        else:
-            self._calculator = None
 
     def update(self) -> str:
 
         result:str = ""
 
-        primary = self._solaredge_device.get(self._solaredge_primary_register)
+        primary = self._solaredge_device.get(key=self._solaredge_primary_register)
         if self._calculator:
-            primary = self._calculator.update(primary)
+            primary: float = self._calculator.update(new_value=primary)
 
-        secondary = None
         if self._solaredge_secondary_register:
             secondary = self._solaredge_device.get(self._solaredge_secondary_register)
             result = self.configuration.format.format(primary, secondary)
@@ -108,27 +106,27 @@ class Device:
 
     def updateDomoticzValue(self, domoticz_devices: dict[int, Domoticz.Device], now:datetime) -> bool:
 
-        DomoLog(level=LogLevels.DEBUG, message=f"Entered {self.__class__.__name__}.updateDomoticzValue()")
+        DomoLog(level=LogLevels.DEBUG, message=f" Entered {self.__class__.__name__}.updateDomoticzValue()")
         did_update: bool = False
 
         if self.id in domoticz_devices:
             sValue: str = self.update()
             last_update: datetime = datetime.strptime(domoticz_devices[self.id].LastUpdate, "%Y-%m-%d %H:%M:%S")
             if sValue != domoticz_devices[self.id].sValue or (now - last_update) >= timedelta(minutes=5):
-                DomoLog(level=LogLevels.INFO, message=f" [{self.name}] updating value to [{sValue}]")
+                DomoLog(level=LogLevels.INFO, message=f" updating value to [{sValue}]")
                 domoticz_devices[self.id].Update(nValue=0, sValue=sValue)
                 did_update = True
             else:
-                DomoLog(level=LogLevels.INFO, message=f" [{self.name}] value has not changed and last update is too fresh")
+                DomoLog(level=LogLevels.INFO, message=" Value has not changed and last update is too fresh")
 
-        DomoLog(level=LogLevels.DEBUG, message=f"Leaving {self.__class__.__name__}.updateDomoticzValue()")
+        DomoLog(level=LogLevels.DEBUG, message=f" Leaving {self.__class__.__name__}.updateDomoticzValue()")
         return did_update
 
 
     def updateDomoticzDevice(self, add_missing_device: bool, domoticz_devices: dict[int, Domoticz.Device]) -> None:
 
-        DomoLog(level=LogLevels.DEBUG, message=f"Entered {self.__class__.__name__}.createDomoticzDevice()")
-        DomoLog(level=LogLevels.DEBUG, message=f" For device id [{self.id}] name [{self.name}]")
+        DomoLog(level=LogLevels.DEBUG, message=f" Entered {self.__class__.__name__}.createDomoticzDevice()")
+        DomoLog(level=LogLevels.DEBUG, message=f"  For device id [{self.id}] name [{self.name}]")
 
         if self.id in domoticz_devices:
             domoticz_device: Domoticz.Device = domoticz_devices[self.id]
