@@ -169,11 +169,12 @@ class SolarEdge:
             rr: ModbusPDU = self._modbus_client.read_holding_registers(address=start, count=read_now, device_id=device_id)
 
             if rr.isError():
-                print(f"Received exception from device ({rr})")
+                print(f" ERROR - Received error while reading holding registers from device [{rr}]")
                 return []
 
             if len(rr.registers) != read_now:
                 DomoLog(level=LogLevels.DEBUG, message=f" ERROR - expected [{read_now}] but got [{len(rr.registers)}]")
+                return []
 
             start += read_now
             result.extend(rr.registers)
