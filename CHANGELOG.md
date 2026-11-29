@@ -2,11 +2,27 @@
 
 This is the changelog of the Domoticz SolarEdge_ModbusTCP plugin.
 
+## [3.0.0-dev.7] - 2026-11-29
+
+This is a bug fix release of the 3.x.x. version of the plugin.
+
+Next to adding more log entries in the code, the main changes in this release are related to the Calculators.
+Calculators based on the TimedSampleList class now filter out None values that may cause issues later on.
+
+### Changed
+
+- Return empty list from SolarEdge.read when one of the read actions returns only a part of what was requested.
+
+### Fixed
+
+- Fixed wrong mapping for status in BatteryDeviceMap.
+- Fixed potential storing None values by Calculators based on TimedSampleList resulting in issues during the actual calculation.
+
 ## [3.0.0-dev.6] - 2026-11-15
 
 This is a bug fix release of the 3.x.x. version of the plugin.
 
-Users show that batteries are correctly detected, but measurements don't get updated.
+User feedback shows that batteries are correctly detected, but measurements don't get updated.
 The "Battery Event Log" and "Battery Internal Event Log" measurements are (temporarily) removed to investigate if they are the cause of the issues.
 
 ### Changed
