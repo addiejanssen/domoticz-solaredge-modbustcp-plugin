@@ -78,6 +78,8 @@ class Device:
             map_entry: RegisterMapEntry = self.register_map[key]
             registers: list[int] = self._registers[map_entry.offset : map_entry.offset + map_entry.size]
 
+            DomoLog(level=LogLevels.DEBUG, message=f"  {self.__class__.__name__}.get({key}) registers [{' '.join(f'0x{x:04X}' for x in registers)}]")
+
             try:
                 converted_value = ModbusTcpClient.convert_from_registers(
                     registers=registers, data_type=map_entry.register_type, word_order=map_entry.word_order.value

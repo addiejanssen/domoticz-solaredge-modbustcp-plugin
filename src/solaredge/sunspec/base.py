@@ -1,5 +1,6 @@
 from typing import ClassVar
 
+from domo.logging import DomoLog, LogLevels
 from pymodbus.client import ModbusTcpClient
 
 from ..base import Device, DeviceDescription, ModbusDataType, ModbusWordOrder, RegisterMap, RegisterMapEntry
@@ -67,7 +68,9 @@ class SunSpecDevice(Device):
                     if map_entry.register_type == ModbusTcpClient.DATATYPE.FLOAT32 and abs(converted_value) == SunSpecNotImplemented.FLOAT32:
                         not_implemented = True
 
-            if not not_implemented:
+            if not_implemented:
+                DomoLog(level=LogLevels.DEBUG, message=f"  {self.__class__.__name__}.get({key}) got a NOT_IMPLEMENTED")
+            else:
                 target_value = converted_value
 
         return target_value
