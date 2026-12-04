@@ -2,6 +2,26 @@
 
 This is the changelog of the Domoticz SolarEdge_ModbusTCP plugin.
 
+## [3.0.0-dev.8] - 2026-12-04
+
+This is a bug fix release of the 3.x.x. version of the plugin.
+
+While testing we found that the plugin would not try to read devices once it has started.
+The plugin will now read devices in every onHeartbeat() cycle when there are 0 devices found before.
+
+For some reason, the battery information seems to return out of bounds values every now and then.
+To counter this, the VendorDevice now checks for these values like the SunSpecDevice already did.
+Hopefully, this fixes some of these errors.
+If not: additional debug logging has been added to find other reasons for these errors.
+
+### Changed
+
+- Added checks for out of bounds values in the VendorDevice class.
+
+### Fixed
+
+- Plugin would not try to connect to the inverter if failed on the initial start.
+
 ## [3.0.0-dev.7] - 2026-11-29
 
 This is a bug fix release of the 3.x.x. version of the plugin.
