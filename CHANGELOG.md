@@ -2,6 +2,20 @@
 
 This is the changelog of the Domoticz SolarEdge_ModbusTCP plugin.
 
+## [3.0.0-dev.9] - 2026-12-07
+
+This is a bug fix release of the 3.x.x. version of the plugin.
+
+### Changed
+
+- Changed the detection of not implemented/out of bound values by comparing the values of the received registers instead of looking at the converted (python) values. This is a pretty crude implementation that does not take endian into account. For now, this is not an issue.
+
+### Fixed
+
+- Connect to inverter in onHeartBeat() would never try to connect due to error in conditions.
+- The changes should fix the `Error: UpdateMeter: Error converting sValue/sUsage!` errors.
+- Fixed the "direction" of power flow in the battery total imported energy and total exported energy graphs.
+
 ## [3.0.0-dev.8] - 2026-12-04
 
 This is a bug fix release of the 3.x.x. version of the plugin.
