@@ -19,35 +19,34 @@ class VendorDevice(Device):
         This is the vendor specific get() function which checks for
         vendor specific not implemented values.
         """
-        target_value = None
-        not_implemented: bool = False
+        result = None
+        not_implemented_value: list[int]|None = None
 
         if self._registers and key in self.register_map.keys():
             map_entry: RegisterMapEntry = self.register_map[key]
+            registers: list[int] = self._registers[map_entry.offset : map_entry.offset + map_entry.size]
 
-            converted_value = super().get(key)
+            match map_entry.register_type:
+                case ModbusTcpClient.DATATYPE.INT16:
+                    not_implemented_value = VendorNotImplemented.INT16.value
+                case ModbusTcpClient.DATATYPE.UINT16:
+                    not_implemented_value = VendorNotImplemented.UINT16.value
+                case ModbusTcpClient.DATATYPE.INT32:
+                    not_implemented_value = VendorNotImplemented.INT32.value
+                case ModbusTcpClient.DATATYPE.UINT32:
+                    not_implemented_value = VendorNotImplemented.UINT32.value
+                case ModbusTcpClient.DATATYPE.INT64:
+                    not_implemented_value = VendorNotImplemented.INT64.value
+                case ModbusTcpClient.DATATYPE.UINT64:
+                    not_implemented_value = VendorNotImplemented.UINT64.value
+                case ModbusTcpClient.DATATYPE.FLOAT32:
+                    not_implemented_value = VendorNotImplemented.FLOAT32.value
+                case _:
+                    not_implemented_value = None
 
-            if converted_value is not None:
-                if isinstance(converted_value, int):
-                    if map_entry.register_type == ModbusTcpClient.DATATYPE.INT16 and abs(converted_value) == VendorNotImplemented.INT16:
-                        not_implemented = True
-                    if map_entry.register_type == ModbusTcpClient.DATATYPE.UINT16 and abs(converted_value) == VendorNotImplemented.UINT16:
-                        not_implemented = True
-                    if map_entry.register_type == ModbusTcpClient.DATATYPE.INT32 and abs(converted_value) == VendorNotImplemented.INT32:
-                        not_implemented = True
-                    if map_entry.register_type == ModbusTcpClient.DATATYPE.UINT32 and abs(converted_value) == VendorNotImplemented.UINT32:
-                        not_implemented = True
-                    if map_entry.register_type == ModbusTcpClient.DATATYPE.INT64 and abs(converted_value) == VendorNotImplemented.INT64:
-                        not_implemented = True
-                    if map_entry.register_type == ModbusTcpClient.DATATYPE.UINT64 and abs(converted_value) == VendorNotImplemented.UINT64:
-                        not_implemented = True
-                elif isinstance(converted_value, float):
-                    if map_entry.register_type == ModbusTcpClient.DATATYPE.FLOAT32 and abs(converted_value) == VendorNotImplemented.FLOAT32:
-                        not_implemented = True
-
-            if not_implemented:
+            if not_implemented_value and registers == not_implemented_value:
                 DomoLog(level=LogLevels.DEBUG, message=f"  {self.__class__.__name__}.get({key}) got a NOT_IMPLEMENTED")
             else:
-                target_value = converted_value
+                result = super().get(key)
 
-        return target_value
+        return result

@@ -1,16 +1,16 @@
-from enum import IntEnum
+from enum import Enum
 
 
-class SunSpecNotImplemented(IntEnum):
+class SunSpecNotImplemented(Enum):
     """SunSpec NOT IMPLEMENTED values for the various types"""
 
-    INT16 = 0x8000
-    UINT16 = 0xFFFF
-    INT32 = 0x80000000
-    UINT32 = 0xFFFFFFFF
-    INT64 = 0x8000000000000000
-    UINT64 = 0xFFFFFFFFFFFFFFFF
-    FLOAT32 = 0x7FC00000
+    INT16 = [0x8000]
+    UINT16 = [0xFFFF]
+    INT32 = [0x8000, 0x0000]
+    UINT32 = [0xFFFF, 0xFFFF]
+    INT64 = [0x8000, 0x0000, 0x0000, 0x0000]
+    UINT64 = [0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF]
+    FLOAT32 = [0x7FC0, 0x0000]
 
 
 SUNSPEC_IDENTIFIER: str = "SunS"
