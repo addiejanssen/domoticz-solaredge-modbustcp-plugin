@@ -17,8 +17,9 @@ class VendorBattery(VendorDevice):
         CHARGE = 3
         DISCHARGE = 4
         FAULT = 5
+        PRESERVE_CHARGE = 6 # According to https://github.com/WillCodeForCats/solaredge-modbus-multi
         IDLE = 7
-        POWER_SAVING = 10  # According to https://github.com/WillCodeForCats/solaredge-modbus-multi
+        POWER_SAVING = 10   # According to https://github.com/WillCodeForCats/solaredge-modbus-multi
 
     device_description: ClassVar[DeviceDescription] = DeviceDescription(id=0, name="battery", label="Battery", description="Battery Information")
 
