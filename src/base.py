@@ -170,7 +170,7 @@ class SolarEdgeModbusPlugin:
         DomoLog(level=LogLevels.DEBUG, message="Entered connectToInverter()")
 
         # Do not stress the inverter when it did not respond in the previous attempt to contact it.
-        if self._inverter and not self._inverter.connected and self.retry_after <= now:
+        if self._inverter and len(self.device_dictionary) == 0 and self.retry_after <= now:
             DomoLog(
                 level=LogLevels.NORMAL,
                 message=f"Connection established with: {self._inverter_address}:{self._inverter_port} Device Address: {self._inverter_device_id}",
