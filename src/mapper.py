@@ -381,7 +381,7 @@ BatteryMaxDevices:int = 2
 
 BatteryDeviceMap: DeviceMapping = {
     BatteryUnit.STATUS:                   ("Status",                             domo.TextStatusDevice,           ["st"]   ),
-    BatteryUnit.STATUS_INTERNAL:          ("Internal Status",                    domo.TextStatusDevice,           ["sti"]      ),
+#    BatteryUnit.STATUS_INTERNAL:          ("Internal Status",                    domo.TextStatusDevice,           ["sti"]      ),
 #    BatteryUnit.EVENT_LOG:                ("Event Log",                          domo.TextStatusDevice,           ["el"]       ),
 #    BatteryUnit.EVENT_LOG_INTERNAL:       ("Internal Event Log",                 domo.TextStatusDevice,           ["eli"]      ),
     BatteryUnit.RATED_ENERGY:             ("Rated Energy",                       domo.ManagedCounterEnergyDevice, ["re"]       ),
@@ -394,8 +394,8 @@ BatteryDeviceMap: DeviceMapping = {
     BatteryUnit.INSTANT_VOLTAGE:          ("Instantaneous Voltage",              domo.VoltageDevice,              ["iv"]       ),
     BatteryUnit.INSTANT_CURRENT:          ("Instantaneous Current",              domo.CurrentDevice,              ["ic"]       ),
     BatteryUnit.INSTANT_POWER:            ("Instantaneous Power",                domo.PowerDevice,                ["ip"]       ),
-    BatteryUnit.LIFE_EXPORT_ENERGY_COUNT: ("Total Exported Energy",              domo.EnergyExportDevice,         ["ip","leec"]),
-    BatteryUnit.LIFE_IMPORT_ENERGY_COUNT: ("Total Imported Energy",              domo.EnergyImportDevice,         ["ip","liec"]),
+    BatteryUnit.LIFE_EXPORT_ENERGY_COUNT: ("Total Exported Energy",              domo.EnergyExportReverseDevice,  ["ip","leec"]),
+    BatteryUnit.LIFE_IMPORT_ENERGY_COUNT: ("Total Imported Energy",              domo.EnergyImportReverseDevice,  ["ip","liec"]),
     BatteryUnit.MAX_ENERGY:               ("Maximum Energy",                     domo.ManagedCounterEnergyDevice, ["me"]       ),
     BatteryUnit.AVAILABLE_ENERGY:         ("Available Energy",                   domo.ManagedCounterEnergyDevice, ["ae"]       ),
     BatteryUnit.SOH:                      ("State of Health",                    domo.PercentageDevice,           ["soh"]      ),

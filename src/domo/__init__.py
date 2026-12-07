@@ -1,7 +1,7 @@
 from .base import Device
 from .counter import ManagedCounterEnergyDevice
 from .current import CurrentDevice
-from .energy import EnergyDevice, EnergyExportDevice, EnergyImportDevice
+from .energy import EnergyDevice, EnergyExportDevice, EnergyExportReverseDevice, EnergyImportDevice, EnergyImportReverseDevice
 from .frequency import FrequencyDevice
 from .generic import GenericNumberDevice
 from .percentage import PercentageDevice
@@ -16,7 +16,9 @@ __all__: list[str] = [
     "Device",
     "EnergyDevice",
     "EnergyExportDevice",
+    "EnergyExportReverseDevice",
     "EnergyImportDevice",
+    "EnergyImportReverseDevice",
     "FrequencyDevice",
     "GenericNumberDevice",
     "ManagedCounterEnergyDevice",
