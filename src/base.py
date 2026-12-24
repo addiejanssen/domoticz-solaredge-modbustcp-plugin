@@ -34,7 +34,7 @@ class SolarEdgeModbusPlugin:
     """This is where all the hard work of the Domoticz plugin is done"""
 
     def __init__(self) -> None:
-        # This is the solaredge_modbus Inverter object that will be used to communicate with the inverter.
+        """This is the solaredge_modbus Inverter object that will be used to communicate with the inverter."""
         self._inverter: SolarEdge | None = None
         self._inverter_address: str = ""
         self._inverter_port: int = -1
@@ -54,8 +54,7 @@ class SolarEdgeModbusPlugin:
         self._add_devices = False
 
     def onStart(self, parameters: dict[str, object], devices: dict[int, DomoticzDevice]) -> None:
-        # onStart is called by Domoticz to start the processing of the plugin.
-
+        """The onStart function is called by Domoticz to start the processing of the plugin."""
         now: datetime = datetime.now()
         DomoLog(level=LogLevels.DEBUG, message="Entered onStart()")
 
@@ -109,8 +108,7 @@ class SolarEdgeModbusPlugin:
         DomoLog(level=LogLevels.DEBUG, message=f"Leaving onStart() - spend [{delta.total_seconds()}] seconds")
 
     def onStop(self) -> None:
-        # onStop is called by Domoticz to stop the processing of the plugin.
-
+        """The onStop function is called by Domoticz to stop the processing of the plugin."""
         DomoLog(level=LogLevels.DEBUG, message="Entered onStop()")
 
         if self._inverter:
@@ -123,8 +121,7 @@ class SolarEdgeModbusPlugin:
         DomoLog(level=LogLevels.DEBUG, message="Leaving onStop()")
 
     def onHeartbeat(self) -> None:
-        # OnHeartbeat is called by Domoticz at a specific interval as set in onStart()
-
+        """The onHeartbeat function is called by Domoticz at a specific interval as set in onStart()."""
         now: datetime = datetime.now()
         DomoLog(level=LogLevels.DEBUG, message="Entered onHeartbeat()")
 
@@ -157,15 +154,14 @@ class SolarEdgeModbusPlugin:
 
             DomoLog(level=LogLevels.NORMAL, message=f"Updated [{update_count}] values.")
         else:
-            DomoLog(level=LogLevels.NORMAL, message=f"We have 0 devices - are we connected?")
+            DomoLog(level=LogLevels.NORMAL, message="We have 0 devices - are we connected?")
             self.connectToInverter()
 
         delta: timedelta = datetime.now() - now
         DomoLog(level=LogLevels.DEBUG, message=f"Leaving onHeartbeat() - spend = [{delta.total_seconds()}] seconds")
 
     def connectToInverter(self) -> None:
-        # (Try to) connect to the inverter and figure out which devices it represents.
-
+        """(Try to) connect to the inverter and figure out which devices it represents."""
         now: datetime = datetime.now()
         DomoLog(level=LogLevels.DEBUG, message="Entered connectToInverter()")
 
