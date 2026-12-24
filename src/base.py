@@ -56,7 +56,7 @@ class SolarEdgeModbusPlugin:
     def onStart(self, parameters: dict[str, object], devices: dict[int, DomoticzDevice]) -> None:
         """The onStart function is called by Domoticz to start the processing of the plugin."""
         now: datetime = datetime.now()
-        DomoLog(level=LogLevels.DEBUG, message="Entered onStart()")
+        DomoLog(level=LogLevels.NORMAL, message="Entered onStart()")
 
         DomoLog(level=LogLevels.NORMAL, message="Runtime environment:")
         DomoLog(level=LogLevels.NORMAL, message=f" Platform [{platform.platform()}]")
@@ -105,11 +105,11 @@ class SolarEdgeModbusPlugin:
         self.connectToInverter()
 
         delta: timedelta = datetime.now() - now
-        DomoLog(level=LogLevels.DEBUG, message=f"Leaving onStart() - spend [{delta.total_seconds()}] seconds")
+        DomoLog(level=LogLevels.NORMAL, message=f"Leaving onStart() - spend [{delta.total_seconds()}] seconds")
 
     def onStop(self) -> None:
         """The onStop function is called by Domoticz to stop the processing of the plugin."""
-        DomoLog(level=LogLevels.DEBUG, message="Entered onStop()")
+        DomoLog(level=LogLevels.NORMAL, message="Entered onStop()")
 
         if self._inverter:
             self._inverter.disconnect()
@@ -118,12 +118,12 @@ class SolarEdgeModbusPlugin:
                 message=f"Disconnected from: {self._inverter_address}:{self._inverter_port} Device Address: {self._inverter_device_id}",
             )
 
-        DomoLog(level=LogLevels.DEBUG, message="Leaving onStop()")
+        DomoLog(level=LogLevels.NORMAL, message="Leaving onStop()")
 
     def onHeartbeat(self) -> None:
         """The onHeartbeat function is called by Domoticz at a specific interval as set in onStart()."""
         now: datetime = datetime.now()
-        DomoLog(level=LogLevels.DEBUG, message="Entered onHeartbeat()")
+        DomoLog(level=LogLevels.NORMAL, message="Entered onHeartbeat()")
 
         if len(self.device_dictionary) > 0:
             DomoLog(level=LogLevels.INFO, message=f"We have {len(self.device_dictionary)} devices")
@@ -158,12 +158,12 @@ class SolarEdgeModbusPlugin:
             self.connectToInverter()
 
         delta: timedelta = datetime.now() - now
-        DomoLog(level=LogLevels.DEBUG, message=f"Leaving onHeartbeat() - spend = [{delta.total_seconds()}] seconds")
+        DomoLog(level=LogLevels.NORMAL, message=f"Leaving onHeartbeat() - spend = [{delta.total_seconds()}] seconds")
 
     def connectToInverter(self) -> None:
         """(Try to) connect to the inverter and figure out which devices it represents."""
         now: datetime = datetime.now()
-        DomoLog(level=LogLevels.DEBUG, message="Entered connectToInverter()")
+        DomoLog(level=LogLevels.NORMAL, message="Entered connectToInverter()")
 
         # Do not stress the inverter when it did not respond in the previous attempt to contact it.
         if self._inverter and len(self.device_dictionary) == 0 and self.retry_after <= now:
@@ -270,4 +270,4 @@ class SolarEdgeModbusPlugin:
             DomoLog(level=LogLevels.NORMAL, message=f"Retrying to communicate with inverter after: {self.retry_after}")
 
         delta: timedelta = datetime.now() - now
-        DomoLog(level=LogLevels.DEBUG, message=f"Leaving connectToInverter() - spend [{delta.total_seconds()}] seconds")
+        DomoLog(level=LogLevels.NORMAL, message=f"Leaving connectToInverter() - spend [{delta.total_seconds()}] seconds")
