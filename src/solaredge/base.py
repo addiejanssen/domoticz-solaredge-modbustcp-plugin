@@ -191,7 +191,7 @@ class SolarEdge:
 
         devices: list[Device] = []
 
-        devices.extend(sunspec_scan(inverter=self, device_id=device_id))
-        devices.extend(vendor_scan(inverter=self, device_id=device_id))
+        sunspec_scan(inverter=self, device_id=device_id, device_list=devices)
+        vendor_scan(inverter=self, device_id=device_id, device_list=devices)
 
         return devices

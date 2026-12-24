@@ -75,7 +75,7 @@ _all_models: dict[int, type] = {
 }
 
 
-def scan(inverter: SolarEdge, device_id: int) -> list[Device]:
+def scan(inverter: SolarEdge, device_id: int, device_list: list[Device]) -> None:
     """
     Check if the inverter supplies a SunSpec map.
     If so iterate through all the devices and try to match with known/supported SunSpec models.
@@ -102,12 +102,10 @@ def scan(inverter: SolarEdge, device_id: int) -> list[Device]:
                     else:
                         d = SunSpecDeviceUnknownModel(inverter=inverter, device_id=device_id, address=address)
 
-                    devices.append(d)
+                    device_list.append(d)
                     length: int = device.get("l")  # type: ignore
                     address = address + SunSpecDevice.register_count + length
                 else:
                     address = -1
             else:
                 address = -1
-
-    return devices
