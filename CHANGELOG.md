@@ -2,6 +2,20 @@
 
 This is the changelog of the Domoticz SolarEdge_ModbusTCP plugin.
 
+## [3.0.0-dev.10] - 2026-12-25
+
+This is a bug fix release of the 3.x.x. version of the plugin.
+
+### Changed
+
+- Added the Sunspec model_builder to the project. This is not used by the Domoticz plugin, but used to generate the Sunspec models in the SolarEdge code base.
+- Each plugin action (onStart, onStop, onHeartbeat) now reports runtime as part of normal logging. This allows us to get a better understanding of performance impact of the plugin on busy systems without having to go through a long detailed (debug) log file.
+- Based on community feedback, it looks like all inverters that support a battery also return a SunSpec Device Model 701. When an inverter does not return a SunSpec Device Model 701 device we assume that it can not support batteries and skip scanning for them.
+
+### Fixed
+
+- Meter L1, L2 and L3 Imported and Exported Energy graphs were showing total power instead of the power value for the individual phases.
+
 ## [3.0.0-dev.9] - 2026-12-07
 
 This is a bug fix release of the 3.x.x. version of the plugin.

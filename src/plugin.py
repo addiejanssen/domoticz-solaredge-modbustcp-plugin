@@ -9,10 +9,10 @@
 #
 
 """
-<plugin key="SolarEdge_ModbusTCP-DEV" name="SolarEdge ModbusTCP-DEV" author="Addie Janssen" version="3.0.0-dev.9">
+<plugin key="SolarEdge_ModbusTCP-DEV" name="SolarEdge ModbusTCP-DEV" author="Addie Janssen" version="3.0.0-dev.10">
     <description>
         <hr/>
-        <h2>SolarEdge ModbusTCP Plugin (v3.0.0-dev.9)</h2>
+        <h2>SolarEdge ModbusTCP Plugin (v3.0.0-dev.10)</h2>
         <hr/>
         <p>
             This plugin allows reading data from a SolarEdge inverter using the Modbus protocol over the local (wired or wireless) network.
