@@ -117,7 +117,7 @@ class Device:
                 domoticz_devices[self.id].Update(nValue=0, sValue=sValue)
                 did_update = True
             else:
-                DomoLog(level=LogLevels.INFO, message=" [{self.name}] Value has not changed and last update is too fresh")
+                DomoLog(level=LogLevels.INFO, message=f" [{self.name}] Value has not changed and last update is too fresh")
 
         DomoLog(level=LogLevels.DEBUG, message=f" Leaving {self.__class__.__name__}.updateDomoticzValue()")
         return did_update
