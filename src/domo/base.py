@@ -113,11 +113,11 @@ class Device:
             sValue: str = self.update()
             last_update: datetime = datetime.strptime(domoticz_devices[self.id].LastUpdate, "%Y-%m-%d %H:%M:%S")
             if sValue != domoticz_devices[self.id].sValue or (now - last_update) >= timedelta(minutes=5):
-                DomoLog(level=LogLevels.INFO, message=f" updating value to [{sValue}]")
+                DomoLog(level=LogLevels.INFO, message=f" [{self.name}] Updating value to [{sValue}]")
                 domoticz_devices[self.id].Update(nValue=0, sValue=sValue)
                 did_update = True
             else:
-                DomoLog(level=LogLevels.INFO, message=" Value has not changed and last update is too fresh")
+                DomoLog(level=LogLevels.INFO, message=" [{self.name}] Value has not changed and last update is too fresh")
 
         DomoLog(level=LogLevels.DEBUG, message=f" Leaving {self.__class__.__name__}.updateDomoticzValue()")
         return did_update
@@ -131,7 +131,7 @@ class Device:
         if self.id in domoticz_devices:
             domoticz_device: Domoticz.Device = domoticz_devices[self.id]
 
-            DomoLog(level=LogLevels.INFO, message=f"[{self.__class__.__name__}]  Check if device [{domoticz_device.Name}] needs updating")
+            DomoLog(level=LogLevels.DEBUG, message=f"[{self.__class__.__name__}]  Check if device [{domoticz_device.Name}] needs updating")
             DomoLog(level=LogLevels.DEBUG, message=f" domoticz_device.Type       = [{domoticz_device.Type}]")
             DomoLog(level=LogLevels.DEBUG, message=f" domoticz_device.SubType    = [{domoticz_device.SubType}]")
             DomoLog(level=LogLevels.DEBUG, message=f" domoticz_device.SwitchType = [{domoticz_device.SwitchType}]")
@@ -157,7 +157,7 @@ class Device:
                         sValue=sValue
                 )
             else:
-                DomoLog(level=LogLevels.INFO, message=f"[{self.__class__.__name__}]   No Update needed")
+                DomoLog(level=LogLevels.DEBUG, message=f"[{self.__class__.__name__}]   No Update needed")
 
         elif add_missing_device:
             DomoLog(level=LogLevels.INFO, message=f"[{self.__class__.__name__}]  Adding new domoticz device id [{self.id}] name [{self.name}]")
